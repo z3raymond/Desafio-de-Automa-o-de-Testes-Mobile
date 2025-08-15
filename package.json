@@ -1,0 +1,32 @@
+{
+  "name": "mobile-automation-tests",
+  "version": "1.0.0",
+  "description": "Automação de testes mobile com WebdriverIO e Appium",
+  "main": "index.js",
+  "scripts": {
+    "test": "wdio run wdio.conf.js",
+    "test:android": "wdio run wdio.conf.js --suite android",
+    "test:ios": "wdio run wdio.ios.conf.js",
+    "test:browserstack": "wdio run wdio.browserstack.conf.js",
+    "allure:generate": "allure generate allure-results --clean",
+    "allure:open": "allure open allure-report",
+    "test:data-driven": "wdio run wdio.conf.js --spec ./test/specs/login.spec.js"
+  },
+  "devDependencies": {
+    "@wdio/cli": "^8.24.0",
+    "@wdio/local-runner": "^8.24.0",
+    "@wdio/mocha-framework": "^8.24.0",
+    "@wdio/spec-reporter": "^8.24.0",
+    "@wdio/allure-reporter": "^8.24.0",
+    "@wdio/browserstack-service": "^8.24.0",
+    "appium": "^2.2.1",
+    "appium-uiautomator2-driver": "^2.34.1",
+    "appium-xcuitest-driver": "^5.12.2",
+    "chai": "^4.3.10",
+    "allure-commandline": "^2.24.1",
+    "csv-parser": "^3.0.0"
+  },
+  "keywords": ["mobile", "automation", "webdriverio", "appium", "testing"],
+  "author": "QA Team",
+  "license": "MIT"
+}

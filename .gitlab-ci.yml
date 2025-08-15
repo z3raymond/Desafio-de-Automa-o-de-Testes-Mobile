@@ -1,0 +1,46 @@
+stages:
+  - test
+  - report
+
+variables:
+  NODE_VERSION: "18"
+
+before_script:
+  - npm ci
+
+mobile_tests:
+  stage: test
+  image: node:${NODE_VERSION}
+  services:
+    - name: selenoid/vnc:chrome_78.0
+      alias: selenium
+  variables:
+    BROWSERSTACK_USERNAME: $BROWSERSTACK_USERNAME
+    BROWSERSTACK_ACCESS_KEY: $BROWSERSTACK_ACCESS_KEY
+  script:
+    - npm run test
+  artifacts:
+    when: always
+    paths:
+      - allure-results/
+      - screenshots/
+    expire_in: 1 week
+  only:
+    - main
+    - develop
+    - merge_requests
+
+generate_report:
+  stage: report
+  image: node:${NODE_VERSION}
+  dependencies:
+    - mobile_tests
+  script:
+    - npm run allure:generate
+  artifacts:
+    paths:
+      - allure-report/
+    expire_in: 1 week
+  only:
+    - main
+    - develop

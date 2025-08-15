@@ -1,0 +1,33 @@
+{
+  "loginData": [
+    {
+      "username": "standard_user",
+      "password": "secret_sauce",
+      "expected": "success"
+    },
+    {
+      "username": "locked_out_user", 
+      "password": "secret_sauce",
+      "expected": "locked"
+    },
+    {
+      "username": "problem_user",
+      "password": "secret_sauce", 
+      "expected": "success"
+    }
+  ],
+  "formData": [
+    {
+      "name": "João Silva",
+      "email": "joao@email.com",
+      "phone": "11999999999",
+      "dropdown": "option1"
+    },
+    {
+      "name": "Maria Santos",
+      "email": "maria@email.com", 
+      "phone": "21888888888",
+      "dropdown": "option2"
+    }
+  ]
+}
